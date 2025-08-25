@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ausure INSIGHT Email Viewer</title>
+    <link rel="stylesheet" href="/viewer.css" />
+  </head>
+  <body>
+    <div id="viewer">
+      <div id="status" class="status"></div>
+      <article class="message">
+        <header class="message__header">
+          <div class="message__subject" id="msg-subject"></div>
+          <div class="message__meta">
+            <div class="message__from">
+              <span class="label">From:</span>
+              <span class="sender-info">
+                <span class="sender-name" id="msg-from-name"></span>
+                <span class="sender-email" id="msg-from-email"></span>
+              </span>
+            </div>
+            <div class="message__date" id="msg-date"></div>
+          </div>
+          <div class="message__recipients">
+            <div class="recipient-row">
+              <span class="label">To:</span>
+              <span class="recipients" id="msg-to"></span>
+            </div>
+            <div class="recipient-row" id="cc-row" hidden>
+              <span class="label">Cc:</span>
+              <span class="recipients" id="msg-cc"></span>
+            </div>
+            <div class="recipient-row" id="bcc-row" hidden>
+              <span class="label">Bcc:</span>
+              <span class="recipients" id="msg-bcc"></span>
+            </div>
+          </div>
+        </header>
+
+        <section class="message__attachments" id="msg-atts" hidden>
+          <div class="attachments-header">
+            <span class="attachment-icon">📎</span>
+            <span class="attachment-count" id="att-count"></span>
+          </div>
+          <div class="attachments-list" id="att-list"></div>
+        </section>
+
+        <section class="message__body" id="msg-body"></section>
+      </article>
+    </div>
+
+    <script type="module" src="/src/pages/msg-viewer/main.ts"></script>
+  </body>
+</html>
